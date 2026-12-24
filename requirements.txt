@@ -1,0 +1,9 @@
+langgraph
+langchain-groq
+langchain
+langchain-core
+dotenv
+typing
+pydantic
+fastapi
+uvicorn
