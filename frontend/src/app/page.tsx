@@ -16,7 +16,7 @@ type ChatMessage = {
 
 const LEGACY_STORAGE_KEY = "chatbot-conversation-v1";
 const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_URL || "https://chatbot-three-lac-88.vercel.app"
+  process.env.NEXT_PUBLIC_API_URL || "https://chatbot-benarjee.vercel.app/"
 ).replace(/\/+$/, "");
 
 function isChatMessage(value: unknown): value is ChatMessage {
@@ -104,7 +104,13 @@ function UserAvatar() {
   return (
     <div className="message-avatar user-avatar" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="8" r="3.2" stroke="currentColor" strokeWidth="1.6" />
+        <circle
+          cx="12"
+          cy="8"
+          r="3.2"
+          stroke="currentColor"
+          strokeWidth="1.6"
+        />
         <path
           d="M5.5 20c.7-3.3 3-5 6.5-5s5.8 1.7 6.5 5"
           stroke="currentColor"
@@ -129,7 +135,10 @@ export default function Home() {
     try {
       window.localStorage.removeItem(LEGACY_STORAGE_KEY);
     } catch (storageError) {
-      console.error("Could not clear previously saved chat history.", storageError);
+      console.error(
+        "Could not clear previously saved chat history.",
+        storageError,
+      );
     }
   }, []);
 
@@ -163,7 +172,8 @@ export default function Home() {
 
       if (!response.ok) {
         throw new Error(
-          getServerError(payload) ?? `The chat request failed (${response.status}).`,
+          getServerError(payload) ??
+            `The chat request failed (${response.status}).`,
         );
       }
 
@@ -199,7 +209,9 @@ export default function Home() {
       <aside className="sidebar">
         <Link className="brand" href="/" aria-label="Chatbot home">
           <BrandMark />
-          <span className="brand-name">chat<span>mate</span></span>
+          <span className="brand-name">
+            chat<span>mate</span>
+          </span>
         </Link>
 
         <div className="sidebar-section">
@@ -230,7 +242,13 @@ export default function Home() {
                 strokeLinejoin="round"
                 strokeWidth="1.4"
               />
-              <path d="m7.5 10 1.7 1.7 3.4-3.5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.4" />
+              <path
+                d="m7.5 10 1.7 1.7 3.4-3.5"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="1.4"
+              />
             </svg>
           </div>
           <p>Your chat resets when you refresh this page.</p>
@@ -246,7 +264,9 @@ export default function Home() {
         <header className="topbar">
           <div className="mobile-brand">
             <BrandMark />
-            <span className="brand-name">chat<span>mate</span></span>
+            <span className="brand-name">
+              chat<span>mate</span>
+            </span>
           </div>
           <div className="topbar-title">
             <span>Personal assistant</span>
@@ -263,15 +283,35 @@ export default function Home() {
             <div className="welcome">
               <div className="welcome-sparkle" aria-hidden="true">
                 <svg viewBox="0 0 48 48" fill="none">
-                  <path d="M24 5c1.9 10.1 8.9 17.1 19 19-10.1 1.9-17.1 8.9-19 19C22.1 32.9 15.1 25.9 5 24 15.1 22.1 22.1 15.1 24 5Z" fill="currentColor" />
-                  <circle cx="39" cy="9" r="3" fill="currentColor" opacity=".55" />
-                  <circle cx="9" cy="39" r="2" fill="currentColor" opacity=".55" />
+                  <path
+                    d="M24 5c1.9 10.1 8.9 17.1 19 19-10.1 1.9-17.1 8.9-19 19C22.1 32.9 15.1 25.9 5 24 15.1 22.1 22.1 15.1 24 5Z"
+                    fill="currentColor"
+                  />
+                  <circle
+                    cx="39"
+                    cy="9"
+                    r="3"
+                    fill="currentColor"
+                    opacity=".55"
+                  />
+                  <circle
+                    cx="9"
+                    cy="39"
+                    r="2"
+                    fill="currentColor"
+                    opacity=".55"
+                  />
                 </svg>
               </div>
               <p className="eyebrow">YOUR AI ASSISTANT</p>
-              <h1>A good question<br />is all it takes.</h1>
+              <h1>
+                A good question
+                <br />
+                is all it takes.
+              </h1>
               <p className="welcome-copy">
-                Ask anything, explore an idea, or get a hand with your next task.
+                Ask anything, explore an idea, or get a hand with your next
+                task.
               </p>
               <div className="suggestions" aria-label="Try asking">
                 {[
@@ -373,7 +413,9 @@ export default function Home() {
               </button>
             </div>
           </form>
-          <p className="disclaimer">AI can make mistakes. Check important information.</p>
+          <p className="disclaimer">
+            AI can make mistakes. Check important information.
+          </p>
         </div>
       </main>
     </div>
