@@ -2,8 +2,7 @@ langgraph
 langchain-groq
 langchain
 langchain-core
-dotenv
-typing
+python-dotenv
 pydantic
 fastapi
 uvicorn
