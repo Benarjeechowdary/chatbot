@@ -21,7 +21,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). The frontend sends
 `{ "user_input": "...", "conversation_id": "..." }` directly to the FastAPI
-`POST /chat` endpoint at `https://chatbot-three-lac-88.vercel.app`. To use a
+`POST /chat` endpoint at `https://chatbot-benarjee.vercel.app`. To use a
 different API URL (such as a local backend), set `NEXT_PUBLIC_API_URL` before
 starting Next.js.
 

@@ -4,12 +4,17 @@ from chatbot import workflow
 from schemas import User,UserOutput
 from langchain_core.messages import HumanMessage
 
-app=FastAPI()
+app = FastAPI()
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["POST"],
-    allow_headers=["Content-Type"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000"
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 @app.post('/chat',response_model=UserOutput)
