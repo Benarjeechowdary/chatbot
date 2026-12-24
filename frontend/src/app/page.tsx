@@ -16,7 +16,7 @@ type ChatMessage = {
 
 const LEGACY_STORAGE_KEY = "chatbot-conversation-v1";
 const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000"
+  process.env.NEXT_PUBLIC_API_URL || "https://chatbot-three-lac-88.vercel.app"
 ).replace(/\/+$/, "");
 
 function isChatMessage(value: unknown): value is ChatMessage {
