@@ -9,7 +9,7 @@ app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://chatbot-frontend-next.vercel.app/"
+        "https://chatbot-frontend-next.vercel.app"
     ],
     allow_credentials=False,
     allow_methods=["*"],
